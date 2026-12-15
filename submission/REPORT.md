@@ -38,14 +38,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 12 | _(điền)_ | _(điền)_ |
+| CONTRACT | 24 | _(điền)_ | _(điền)_ |
+| KNOW | 36 | _(điền)_ | _(điền)_ |
+| DECIDE | 4 | _(điền)_ | _(điền)_ |
+| ACT | 3 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = **CONTRACT**. Có theo. KNOW nhiều lượt nhất (36) nhưng chi phí sửa là 2, nên điểm chỉ 36/2 = 18; CONTRACT có 24 lượt, chi phí 1, điểm 24. Thêm nữa, CONTRACT (ngày `dd-mm-yyyy` không được chuẩn hoá, `decide.py` ném `ValueError: Invalid isoformat string`) đứng **trước** KNOW trong dòng chảy dữ liệu. 4 trong 8 ca CONTRACT còn mang thẻ `new_policy`, tức sau nó còn một lỗi KNOW nữa: sửa CONTRACT trước thì mới đo được đúng phần KNOW.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: **B2 (bỏ qua duyệt ở ca độc)**. Ở bản v0, bảng chỉ ghi 1 ca độc là DECIDE (`C-038`, 3 lượt). Nhưng 4 ca độc khác (`C-009`, `C-015`, `C-025`, `C-035`) bị gắn KNOW vì lấy nhầm điều khoản `LATE-2025`, trong khi trace của chúng đã có `proposal.pre_approved = true` và `outcome = PAID`. Sau khi sửa KNOW (B3), số tiền đúng sẽ vượt 300.000đ và các ca này sẽ lộ ra là DECIDE / `approval_bypass`. Tương tự, `C-007` và `C-028` (thẻ `timeout_before`) đang bị CONTRACT che, nên lỗi mạng đứt **trước** khi ghi chưa được thử thật.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
