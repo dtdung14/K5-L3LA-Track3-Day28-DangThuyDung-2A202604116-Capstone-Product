@@ -67,8 +67,8 @@ Thứ tự theo `first_fix` sau mỗi lần chạy lại: CONTRACT → KNOW → 
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: **READY**; quy tắc bị chặn: không có (G0–G7 đều True; G6 cận dưới CI 0,9124 ≥ 0,70; G7 có 5 giới hạn đã biết và kế hoạch rollback đã diễn tập). Lần chạy đầu, trước khi viết `READINESS.md`, cổng ra **HOLD, bị chặn G7** dù mọi test đều qua: số đo tốt nhưng chưa ghi ra nó hỏng ở đâu và quay lại thế nào.
+- Nếu HOLD: cần gì để qua: không áp dụng ở bản cuối. Lần HOLD đầu (G7) được gỡ bằng cách viết ≥ 3 giới hạn cụ thể có số trong `## Giới hạn đã biết` và kế hoạch rollback có bước, người, thời gian, đã diễn tập (revert `bd242fc` trên worktree riêng → pass^3 0,90, vẫn 0 phiếu trùng, 0 vượt duyệt).
 
 ## 7. Đối chiếu dự đoán
 
