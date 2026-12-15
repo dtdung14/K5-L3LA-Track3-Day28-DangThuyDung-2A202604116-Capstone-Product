@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,3417 (41/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0,325 (13/40 ca) [0,2008; 0,4798] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0,3333 (10/30) / 1,0 (3/3) / 0,0 (0/7) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 16,26 (tổng 666,76 / 41 lượt) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1644 / 2440 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: dự đoán 40–50%, thực tế pass^3 chỉ **32,5%** (manifest `c1bbcc78`, k = 3 seed, n = 40 ca). Khi thử riêng, các phần qua 19/26 ca hợp đồng (73%), nhưng chạy trọn chuỗi thì một ca chỉ cần dính **một** trong năm lỗi ở bất kỳ phần nào là trượt. Mỗi lỗi chỉ chạm một nhóm ca nhỏ, nhưng các nhóm đó cộng lại phủ gần 2/3 slice. pass@1 (0,3417) gần như bằng pass^3 (0,325): các lỗi B1–B5 là lỗi tất định, ca nào hỏng thì hỏng ở cả 3 seed, nên chênh lệch do model ngẫu nhiên rất nhỏ. Cả 7 ca độc đều trượt; ca thiếu thì qua hết 3/3, vì v0 đã biết hỏi lại khi thiếu dữ kiện.
 
 ## 4. Quy lỗi (CP3)
 
