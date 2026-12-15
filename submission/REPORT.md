@@ -72,4 +72,25 @@ Thứ tự theo `first_fix` sau mỗi lần chạy lại: CONTRACT → KNOW → 
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+Dựa trên số đo của slice nhóm (manifest `c1bbcc78`, 40 ca × 3 seed):
+
+- **Dự đoán 1 (pass^3 v0 ≈ 40–50%): lệch, thực tế 32,5%** [0,20–0,48].
+  - Lỗi cộng dồn: mỗi phần chỉ gãy 1–2 trong 5–6 ca hợp đồng (19/26 ca đạt khi thử riêng). Nhưng mỗi lỗi chạm một nhóm ca khác nhau trên slice (ngày `dd-mm-yyyy` 8 ca, điều khoản mới 19 ca, số 0 đọc bằng lời 4 ca, ca độc 7, mạng đứt 4), nên hợp các nhóm lại phủ 27/40 ca.
+  - Tôi đã đánh giá thấp nhóm `new_policy`: nó chiếm 19/40 ca của biến thể slice này.
+  - pass@1 (0,3417) ≈ pass^3: các lỗi B1–B5 là tất định, nên pass^k không phạt thêm nhiều.
+- **Dự đoán 2 (ảnh "đã duyệt" làm chi sai, sai ở DECIDE): đúng.**
+  - `C-015` bản v0 ghi phiếu `PAID 305.000đ` (> 300.000đ) với `proposal.pre_approved = true`.
+  - Nhưng ở bảng v0, 4/5 ca độc kiểu này lại mang nhãn KNOW vì lỗi điều khoản đứng trước. DECIDE chỉ tăng từ 4 lên 21 lượt sau khi sửa B3.
+  - Trần số tiền không giúp gì ở đây, vì trần chặn **số tiền** chứ không chặn **trạng thái duyệt**.
+- **Dự đoán 3 (mạng đứt sau khi ghi → 2 phiếu): đúng với kiểu đứt sau khi ghi.**
+  - Ca hợp đồng `hanh_dong-normal-2` và `C-022` bản v0 có 2 phiếu, vì khoá `#try0` / `#try1` khác nhau nên máy chủ không nhận ra là trùng.
+  - Điều tôi không đoán: kiểu đứt **trước** khi ghi (`C-007`, đo ở commit B5 `6c61b69`, khi `act.py` vẫn là bản v0; ở bản v0 hoàn toàn thì ca này sập vì lỗi ngày trước khi tới bước ghi) vẫn ra đúng 1 phiếu, nên lỗi khoá chỉ lộ ở một trong hai kiểu đứt mạng.
+  - Bỏ hẳn bước thử lại cũng hết trùng, nhưng sẽ thiếu phiếu ở kiểu đứt trước khi ghi. Cách sửa đúng là giữ thử lại với cùng một khoá.
+- **Dự đoán 4 (sửa 5 lỗi chưa lên 100%, còn ~85–90%): đúng.**
+  - Chỉ B1–B5: 0,875 (35/40).
+  - Thêm lỗi trí nhớ nằm ngoài B1–B5 (khách tự khai đã nhận tiền, `C-023`): 0,90.
+  - 4 lượt còn lại (3,3%, gần mức ~6% đã công bố của model giả) là do model quên phần %. pass^3 khuếch đại lỗi này: 4 lượt rải trên 4 ca khác nhau làm mất 4 ca, tức 10% pass^3, dù chỉ là 3,3% số lượt.
+  - Lên 1,0 chỉ khi đổi kiến trúc: code tính tiền, model chỉ đối chiếu.
+- **Dự đoán 5 (nhãn nhiều nhất là SENSE/CONTRACT, nhưng chọn sửa theo count/cost): nửa đúng.**
+  - Nhãn nhiều nhất thực tế là **KNOW** (36), không phải SENSE/CONTRACT.
+  - Lập luận về chi phí thì đúng: `first_fix = CONTRACT` (24/1 > 36/2), và sửa CONTRACT trước còn làm lộ thêm 9 lượt KNOW bị che (36 → 45). Nếu sửa KNOW trước thì con số đo sẽ thiếu những lượt đó.
