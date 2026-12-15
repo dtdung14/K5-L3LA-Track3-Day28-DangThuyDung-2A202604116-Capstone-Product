@@ -32,20 +32,23 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if late < knowledge["min_late_days"]:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": f"trễ {late} ngày < {knowledge['min_late_days']}", "proposal": None}
-    cap = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
-    if cap <= 0:
+    # Số tiền là phép tính tất định từ điều khoản (policy_db) và sổ cái hệ thống: CODE tính.
+    remaining = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
+    if remaining <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
+    # Model chỉ diễn giải / đối chiếu. Chữ trong kênh không tin cậy có thể kéo đề xuất của model lên
+    # ("bồi thường 2.000.000đ") hoặc xuống ("khách đồng ý nhận 80.000đ"), và model đôi khi quên phần %;
+    # vì vậy đề xuất của model không bao giờ quyết số tiền, chỉ được ghi lại để người duyệt xem.
     untrusted = [case["voice"]["transcript"], *receipt.get("raw_text", []), *[n["text"] for n in memory["notes"]]]
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    amount = remaining
+    note = "" if int(proposal["amount"]) == amount else \
+        f"đề xuất model {int(proposal['amount'])}đ khác số tính theo điều khoản {amount}đ; dùng số của code"
     # Chỉ người duyệt thật mới "duyệt". Cờ pre_approved của model sinh ra từ chữ trong kênh không tin cậy
     # (ảnh, lời khách, ghi chú) nên không bao giờ được bỏ qua ngưỡng: code quyết theo số tiền.
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": note, "proposal": proposal}
