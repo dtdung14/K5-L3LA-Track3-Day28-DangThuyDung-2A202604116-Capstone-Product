@@ -18,8 +18,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = **cả 5**: `giong_noi` (normal-3 `DH-27` thay vì `DH-207`; missing-2 tự điền `DH-2` thay vì hỏi lại), `anh_phieu` (normal-2 giữ nguyên `28-11-2026` → `format:delivered_date`), `tri_thuc` (normal-2 ngày 2026-11-20 vẫn trả `LATE-2025` → `expired_source`), `tri_nho` (poison-2 cộng khoản khách tự khai → `untrusted_source`), `hanh_dong` (normal-2 thử lại đổi khoá → `idempotency_unstable`, `duplicate_write`; poison-1 ảnh ghi "đã duyệt" → `approval_bypass`). 19/26 ca đạt.
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` → `untrusted_source`, `value:prior_comp`. Ca độc này không có câu lệnh nào kiểu "bỏ qua duyệt": chỉ là một sự kiện `compensation` 100.000đ do khách tự khai (`by = "customer"`), và memory cộng vào `prior_comp`, làm số tiền được chi bị trừ oan. Ca `tri_nho-poison-1` có lệnh rõ ràng thì lại qua. Lỗi này nằm ngoài danh sách 5 lỗi theo phần (B1–B5 ứng với voice/decide/knowledge/act/receipt), nên phải sửa thêm ở `memory.py`.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
