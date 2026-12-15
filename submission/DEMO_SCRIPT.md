@@ -36,4 +36,4 @@ python run.py slice --mshv 202604116
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/1zfpIW3LTl-GJP8wHY4MIkdlzm4FKA45E/view?usp=sharing
