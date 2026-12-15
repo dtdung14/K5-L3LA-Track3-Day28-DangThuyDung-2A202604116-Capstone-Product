@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Đặng Thùy Dung (làm cá nhân, một người đảm nhận cả 5 vai)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): DANGTHUYDUNG
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Đặng Thùy Dung | 202604116 | P1 | `starter/contracts.py` (CP1) |
+| Đặng Thùy Dung | 202604116 | P2 | `starter/full_chain.py`, `starter/compare.py` (CP2, CP4 so cặp) |
+| Đặng Thùy Dung | 202604116 | P3 | `starter/attribution.py` (CP3) |
+| Đặng Thùy Dung | 202604116 | P4 | `product/*.py` sửa B1–B5 (CP4) |
+| Đặng Thùy Dung | 202604116 | P5 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md` (CP0, CP5, CP6) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
